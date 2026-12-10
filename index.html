@@ -967,7 +967,8 @@
 
     /* A work example inside an experience entry: small cover that opens a panel */
     .xp-example {
-      grid-column: 11 / -1;
+      grid-column: 1 / span 2;
+      grid-row: 1;
       align-self: start;
       display: grid;
       gap: 8px;
@@ -1132,8 +1133,8 @@
 
       .about-copy { grid-column: 1 / span 7; }
 
-      .xp-body { grid-column: 1 / -1; }
-      .xp-example { grid-column: 1 / span 4; margin-top: 12px; }
+      .xp-body { grid-column: 5 / -1; }
+      .xp-example { grid-column: 1 / span 4; }
       .facts { grid-column: 9 / -1; }
       .chips { grid-column: 1 / -1; }
 
@@ -1226,7 +1227,8 @@
       :root { --section: 64px; }
 
       /* Phones: the work example sits under the entry at full width, so it reads as a real photo */
-      .xp-example { grid-column: 1 / -1; margin-top: 14px; gap: 10px; }
+      .xp-body { grid-column: 1 / -1; }
+      .xp-example { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; gap: 10px; }
       .xp-example-cover { width: 100%; }
       .xp-example-cover:not([style]) ,
       .xp-example-cover[style*="3 / 4"] { width: 72%; }

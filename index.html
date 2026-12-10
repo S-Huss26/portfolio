@@ -658,31 +658,6 @@
     .project-more span { transition: transform 300ms var(--ease); }
     .project:hover .project-more span { transform: translateX(4px); }
 
-    /* Projects run as a vertical list: a wide picture on the left, text centred beside it */
-    .project .cover { aspect-ratio: 3 / 2; }
-
-    @media (min-width: 641px) {
-      .work-grid { display: block; border-bottom: 1px solid var(--line); }
-
-      .project {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        grid-template-rows: 1fr auto auto auto 1fr;
-        column-gap: 24px;
-        padding-block: clamp(24px, 3vw, 40px);
-        border-top: 1px solid var(--line);
-      }
-
-      .project .cover { grid-column: 1 / span 5; grid-row: 1 / -1; }
-      .project-info,
-      .project-desc,
-      .project-more { grid-column: 7 / -1; }
-      .project-info { grid-row: 2; padding-top: 0; }
-      .project-desc { grid-row: 3; padding-top: 10px; font-size: 18px; }
-      .project-more { grid-row: 4; justify-self: start; margin-top: 16px; }
-      .project h3 { font-size: clamp(30px, 3.2vw, 44px); }
-    }
-
     /* ---------- Project detail panel ---------- */
     .project-dialog {
       width: min(1040px, calc(100% - 32px));
@@ -956,86 +931,87 @@
     .xp-item.is-flash { animation: xp-flash 1.8s ease-out; }
 
     /* ---------- Experience ---------- */
-    #work { border-top: 1px solid var(--line); }
+    .experience { border-top: 1px solid var(--line); }
 
-    /* Experience entries sit side by side as cards: photo, role, place, text */
     .xp-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(32px, 3vw, 44px) clamp(16px, 2vw, 24px);
       margin: 0;
       padding: 0;
       list-style: none;
+      border-bottom: 1px solid var(--line);
     }
 
     .xp-item {
-      display: flex;
-      flex-direction: column;
-      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px 24px;
+      padding-block: clamp(22px, 2.6vw, 34px);
+      border-top: 1px solid var(--line);
     }
 
     .xp-body {
+      grid-column: 4 / span 7;
       display: grid;
       gap: 4px;
       align-content: start;
-      padding-top: 16px;
     }
 
     .xp-body h3 {
       font-family: var(--display);
-      font-size: clamp(26px, 2.4vw, 32px);
+      font-size: clamp(26px, 2.6vw, 36px);
       font-weight: 600;
       line-height: 1.1;
     }
 
     .xp-place { color: var(--label); font-size: 16px; }
-    .xp-desc { color: var(--muted); }
+    .xp-body p:last-child { color: var(--muted); }
 
-    /* The photo on each card opens the example panel */
+    /* A work example inside an experience entry: small cover that opens a panel */
     .xp-example {
-      display: block;
-      width: 100%;
+      grid-column: 1 / span 2;
+      grid-row: 1;
+      align-self: start;
+      display: grid;
+      gap: 8px;
       padding: 0;
       border: 0;
       background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
       cursor: pointer;
     }
 
-    /* The whole picture shows, never cropped, on a soft mat inside a 4:3 frame */
     .xp-example-cover {
-      display: block;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: var(--ratio, 1130 / 1600);
       overflow: hidden;
-      padding: 14px;
       border-radius: var(--radius);
-      background: var(--surface);
+      background: #fff;
+      box-shadow: 0 0 0 1px var(--line);
     }
 
     .xp-example-cover img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       transition: transform 900ms var(--ease);
     }
 
     .xp-example:hover .xp-example-cover img { transform: scale(1.04); }
 
-    .xp-more {
-      justify-self: start;
-      display: inline-flex;
-      gap: 6px;
-      margin-top: 8px;
-      padding: 0;
-      border: 0;
-      background: none;
+    .xp-example-text {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--label);
-      cursor: pointer;
     }
 
-    .xp-more span { transition: transform 300ms var(--ease); }
-    .xp-more:hover span { transform: translateX(4px); }
+    .xp-example-text strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
 
 
     /* Keeps a name like AK in capitals inside a lowercase label */
@@ -1145,11 +1121,8 @@
 
       .about-copy { grid-column: 1 / span 7; }
 
-      .xp-list { grid-template-columns: repeat(2, 1fr); }
-      .project .cover { grid-column: 1 / span 6; }
-      .project-info,
-      .project-desc,
-      .project-more { grid-column: 7 / -1; }
+      .xp-body { grid-column: 5 / -1; }
+      .xp-example { grid-column: 1 / span 4; }
       .facts { grid-column: 9 / -1; }
       .chips { grid-column: 1 / -1; }
 
@@ -1241,7 +1214,13 @@
       /* Phones: a little less air between sections, so the page keeps its rhythm */
       :root { --section: 64px; }
 
-      .xp-list { grid-template-columns: 1fr; }
+      /* Phones: the work example sits under the entry at full width, so it reads as a real photo */
+      .xp-body { grid-column: 1 / -1; }
+      .xp-example { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; gap: 10px; }
+      .xp-example-cover { width: 100%; }
+      .xp-example-cover:not([style]) ,
+      .xp-example-cover[style*="3 / 4"] { width: 72%; }
+      .xp-example-text strong { font-size: 22px; }
 
       /* Phones: panels open almost edge to edge, and each photo fills the width */
       .project-dialog,
@@ -1280,9 +1259,9 @@
   <nav class="nav" aria-label="Main navigation">
     <a class="nav-home" href="#home" aria-label="Back to top">SH</a>
     <div class="nav-links" id="nav-links">
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="theme-toggle" type="button" aria-label="Switch between night and daylight theme">
@@ -1346,155 +1325,6 @@
             </a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE: copy an <li class="xp-item"> block to add something you've done. Newest first. -->
-    <section class="section wrap experience" id="experience">
-      <header class="section-head reveal">
-        <p class="label">Experience</p>
-        <h2>Along the way.</h2>
-      </header>
-
-      <ol class="xp-list">
-        <li class="xp-item reveal" id="xp-gallery">
-          <button class="xp-example" type="button" data-dialog="work-soft-damage" aria-label="See an example: Soft Damage, a group exhibition at AK Gallery">
-            <span class="xp-example-cover"><img src="images/soft-damage-cover.jpg" alt="Soft Damage exhibition cover: the title in tall green letters above a crumpled pink petal" width="1130" height="1600" loading="lazy"></span>
-          </button>
-          <div class="xp-body">
-            <h3>Gallery assistant</h3>
-            <p class="xp-place">AK Gallery</p>
-            <p class="xp-desc">Event planning and curation, marketing, and IT assistance. Attended many events on behalf of the gallery.</p>
-            <button class="xp-more" type="button" data-dialog="work-soft-damage" tabindex="-1" aria-hidden="true"><span class="caps">Soft Damage</span> · see an example <span>&rarr;</span></button>
-          </div>
-        </li>
-
-        <li class="xp-item reveal" id="xp-projects">
-          <button class="xp-example" type="button" data-dialog="work-moc" aria-label="See an example: Ministry of Culture Incubators Project">
-            <span class="xp-example-cover" style="--ratio:16 / 9"><img src="images/moc-cover.jpg" alt="Project report cover: a hand holding up a glass ring, beside the Ministry of Culture logo" width="1600" height="900" loading="lazy"></span>
-          </button>
-          <div class="xp-body">
-            <h3>Project assisting</h3>
-            <p class="xp-place">A large IT solutions company</p>
-            <p class="xp-desc">Helped plan large projects and organise meetings.</p>
-            <button class="xp-more" type="button" data-dialog="work-moc" tabindex="-1" aria-hidden="true"><span class="caps">Ministry of Culture</span> · see an example <span>&rarr;</span></button>
-          </div>
-        </li>
-
-        <li class="xp-item reveal">
-          <button class="xp-example" type="button" data-dialog="work-swimming" aria-label="See a photo: celebrating a championship win with the team">
-            <span class="xp-example-cover" style="--ratio:3 / 4"><img src="images/swimming-team-win.jpg" alt="The team cheering and lifting a trophy together after a win, with family and friends celebrating around them" width="960" height="1280" loading="lazy"></span>
-          </button>
-          <div class="xp-body">
-            <h3>Synchronised swimming</h3>
-            <p class="xp-place">Competitive athlete, 2012–2024</p>
-            <p class="xp-desc">Twelve years of training and competition, and a five-time champion.</p>
-            <button class="xp-more" type="button" data-dialog="work-swimming" tabindex="-1" aria-hidden="true"><span class="caps">Champions</span> · see the photo <span>&rarr;</span></button>
-          </div>
-        </li>
-      </ol>
-
-      <dialog class="project-dialog dialog-gallery" id="work-swimming" aria-labelledby="work-swimming-title">
-        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
-        <div class="photo-strip" aria-label="Photo from a championship win">
-          <button class="photo-open" type="button" aria-label="View larger: The team cheering and lifting a trophy together after a win, with family and friends celebrating around them"><img src="images/swimming-team-win.jpg" alt="The team cheering and lifting a trophy together after a win, with family and friends celebrating around them" width="960" height="1280" loading="lazy"></button>
-        </div>
-        <div class="dialog-body">
-          <p class="label">Synchronised swimming · 2012–2024</p>
-          <h3 id="work-swimming-title">Champions</h3>
-          <p>Celebrating a championship win with the team, surrounded by the families and friends who cheered them on.</p>
-          <p>Twelve years of synchronised swimming taught discipline, teamwork and how to perform under pressure. Through all that training and competition, the team became a five-time champion.</p>
-        </div>
-      </dialog>
-
-      <dialog class="project-dialog dialog-gallery" id="work-moc" aria-labelledby="work-moc-title">
-        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
-        <div class="photo-strip" aria-label="Slides from the project report">
-          <button class="photo-open" type="button" aria-label="View larger: Report cover: a hand holding up a glass ring, beside the Ministry of Culture logo"><img src="images/moc-cover.jpg" alt="Report cover: a hand holding up a glass ring, beside the Ministry of Culture logo" width="1600" height="900" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: Slide on moving 14 websites to a local cloud in 36 hours"><img src="images/moc-migration.jpg" alt="Slide on moving 14 websites to a local cloud in 36 hours" width="1600" height="900" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: Slide on setting up a ticketing system for change requests"><img src="images/moc-tickets.jpg" alt="Slide on setting up a ticketing system for change requests" width="1600" height="900" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: Slide on the explainer video and presentation for the Odoo system"><img src="images/moc-odoo.jpg" alt="Slide on the explainer video and presentation for the Odoo system" width="1600" height="900" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: Bar chart of change requests per month, from October to January"><img src="images/moc-chart.jpg" alt="Bar chart of change requests per month, from October to January" width="1600" height="900" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: Slide with the plans for 2025, including 25 new websites"><img src="images/moc-plan.jpg" alt="Slide with the plans for 2025, including 25 new websites" width="1600" height="900" loading="lazy"></button>
-        </div>
-        <div class="dialog-body">
-          <p class="label">Project assisting · Progress report</p>
-          <h3 id="work-moc-title">Ministry of Culture Incubators Project</h3>
-          <p>A project for the Ministry of Culture, shown here as an example of project assisting work. This report presents what the team achieved during the year and the plans for the next one.</p>
-          <dl class="dialog-facts">
-            <div>
-              <dt class="label">Cloud move</dt>
-              <dd>14 websites moved to a local cloud in just 36 hours, with no interruption to work. A move like this would normally take around a month.</dd>
-            </div>
-            <div>
-              <dt class="label">Change requests</dt>
-              <dd>120 requests received, and every one completed before its agreed deadline.</dd>
-            </div>
-            <div>
-              <dt class="label">Tickets</dt>
-              <dd>A ticketing system set up so every request is organised, answered and kept on record for the different departments.</dd>
-            </div>
-            <div>
-              <dt class="label">Training</dt>
-              <dd>An explainer video and presentation showing people how to use the Odoo system with confidence.</dd>
-            </div>
-            <div>
-              <dt class="label">Next</dt>
-              <dd>25 new websites, built for performance, stability and a better experience for their users.</dd>
-            </div>
-          </dl>
-        </div>
-      </dialog>
-
-      <dialog class="project-dialog dialog-gallery" id="work-soft-damage" aria-labelledby="work-soft-damage-title">
-        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
-        <div class="photo-strip" aria-label="Photos from the exhibition">
-          <button class="photo-open" type="button" aria-label="View larger: Soft Damage exhibition cover"><img src="images/soft-damage-cover.jpg" alt="Soft Damage exhibition cover: the title in tall green letters above a crumpled pink petal" width="1130" height="1600" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: The gallery room with colourful paintings on white walls and a green carpet"><img src="images/soft-damage-room.jpg" alt="The gallery room with colourful paintings on white walls and a green carpet" width="710" height="810" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: Sweet Revenge and Soft Damage canvases beside a pink bird skeleton painting and a large green crocodile painting"><img src="images/soft-damage-wall.jpg" alt="Sweet Revenge and Soft Damage canvases beside a pink bird skeleton painting and a large green crocodile painting" width="712" height="810" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: A pink and black portrait painting next to a deep red textured canvas"><img src="images/soft-damage-portraits.jpg" alt="A pink and black portrait painting next to a deep red textured canvas" width="710" height="806" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: The gallery window at night with a pink Step Into Wealth light box hanging inside"><img src="images/soft-damage-window.jpg" alt="The gallery window at night with a pink Step Into Wealth light box hanging inside" width="712" height="806" loading="lazy"></button>
-        </div>
-        <div class="dialog-body">
-          <p class="label"><span class="caps">AK Gallery Berlin</span> · Group exhibition</p>
-          <h3 id="work-soft-damage-title">Soft Damage</h3>
-          <p><em>Not all damage is visible. Not all violence is loud.</em></p>
-          <p>Soft Damage is a group exhibition at AK Gallery in Berlin, shown here as an example of the work at the gallery. It explores the quiet tension between beauty and discomfort, tenderness and force, vulnerability and control.</p>
-          <p>Everything looks inviting at first: bright colours, glossy surfaces, soft bodies. Look a little longer, and something starts to hurt. Across painting, photography, neon and mixed media, six artists show a quiet kind of harm, wrapped in colour, humour and beauty, and the tenderness that lives in what is broken.</p>
-        </div>
-      </dialog>
-    </section>
-
-    <!-- ABOUT: short bio, quick facts and skills -->
-    <section class="section wrap about" id="about">
-      <header class="section-head reveal">
-        <p class="label">About</p>
-        <h2>Curious by nature.</h2>
-      </header>
-
-      <div class="about-body">
-        <div class="about-copy reveal">
-          <p>University student working in the art field, across event curation, marketing and project assisting.</p>
-          <p>Always looking to expand horizons and grow knowledge in every field.</p>
-        </div>
-
-        <dl class="facts reveal">
-          <div>
-            <dt class="label">Currently</dt>
-            <dd>University student / Gallery assistant</dd>
-          </div>
-          <div>
-            <dt class="label">Education</dt>
-            <dd>SRH University</dd>
-            <dd class="facts-note">Previously ESLSCA University, Egypt</dd>
-          </div>
-        </dl>
-
-        <ul class="chips reveal" aria-label="Skills">
-          <li><a href="#xp-gallery" data-flash>Event curation</a></li>
-          <li><a href="#xp-gallery" data-flash>Marketing</a></li>
-          <li><a href="#xp-projects" data-flash>Project assisting</a></li>
-        </ul>
       </div>
     </section>
 
@@ -1600,6 +1430,155 @@
           </dl>
           <p>The goal is to celebrate cultural diversity and leave viewers inspired to try cuisines from around the world.</p>
           <p>Slice and Spice began as a university project, with the hope of one day bringing it to life for real.</p>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ABOUT: short bio, quick facts and skills -->
+    <section class="section wrap about" id="about">
+      <header class="section-head reveal">
+        <p class="label">About</p>
+        <h2>Curious by nature.</h2>
+      </header>
+
+      <div class="about-body">
+        <div class="about-copy reveal">
+          <p>University student working in the art field, across event curation, marketing and project assisting.</p>
+          <p>Always looking to expand horizons and grow knowledge in every field.</p>
+        </div>
+
+        <dl class="facts reveal">
+          <div>
+            <dt class="label">Currently</dt>
+            <dd>University student / Gallery assistant</dd>
+          </div>
+          <div>
+            <dt class="label">Education</dt>
+            <dd>SRH University</dd>
+            <dd class="facts-note">Previously ESLSCA University, Egypt</dd>
+          </div>
+        </dl>
+
+        <ul class="chips reveal" aria-label="Skills">
+          <li><a href="#xp-gallery" data-flash>Event curation</a></li>
+          <li><a href="#xp-gallery" data-flash>Marketing</a></li>
+          <li><a href="#xp-projects" data-flash>Project assisting</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE: copy an <li class="xp-item"> block to add something you've done. Newest first. -->
+    <section class="section wrap experience" id="experience">
+      <header class="section-head reveal">
+        <p class="label">Experience</p>
+        <h2>Along the way.</h2>
+      </header>
+
+      <ol class="xp-list">
+        <li class="xp-item reveal" id="xp-gallery">
+          <div class="xp-body">
+            <h3>Gallery assistant</h3>
+            <p class="xp-place">AK Gallery</p>
+            <p>Event planning and curation, marketing, and IT assistance. Attended many events on behalf of the gallery.</p>
+          </div>
+          <button class="xp-example" type="button" data-dialog="work-soft-damage" aria-label="See an example: Soft Damage, a group exhibition at AK Gallery">
+            <span class="xp-example-cover"><img src="images/soft-damage-cover.jpg" alt="Soft Damage exhibition cover: the title in tall green letters above a crumpled pink petal" width="1130" height="1600" loading="lazy"></span>
+            <span class="xp-example-text"><strong>Soft Damage</strong>see an example &rarr;</span>
+          </button>
+        </li>
+
+        <li class="xp-item reveal" id="xp-projects">
+          <div class="xp-body">
+            <h3>Project assisting</h3>
+            <p class="xp-place">A large IT solutions company</p>
+            <p>Helped plan large projects and organise meetings.</p>
+          </div>
+          <button class="xp-example" type="button" data-dialog="work-moc" aria-label="See an example: Ministry of Culture Incubators Project">
+            <span class="xp-example-cover" style="--ratio:16 / 9"><img src="images/moc-cover.jpg" alt="Project report cover: a hand holding up a glass ring, beside the Ministry of Culture logo" width="1600" height="900" loading="lazy"></span>
+            <span class="xp-example-text"><strong>Ministry of Culture</strong>see an example &rarr;</span>
+          </button>
+        </li>
+
+        <li class="xp-item reveal">
+          <div class="xp-body">
+            <h3>Synchronised swimming</h3>
+            <p class="xp-place">Competitive athlete, 2012–2024</p>
+            <p>Twelve years of training and competition, and a five-time champion.</p>
+          </div>
+          <button class="xp-example" type="button" data-dialog="work-swimming" aria-label="See a photo: celebrating a championship win with the team">
+            <span class="xp-example-cover" style="--ratio:3 / 4"><img src="images/swimming-team-win.jpg" alt="The team cheering and lifting a trophy together after a win, with family and friends celebrating around them" width="960" height="1280" loading="lazy"></span>
+            <span class="xp-example-text"><strong>Champions</strong>see the photo &rarr;</span>
+          </button>
+        </li>
+      </ol>
+
+      <dialog class="project-dialog dialog-gallery" id="work-swimming" aria-labelledby="work-swimming-title">
+        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+        <div class="photo-strip" aria-label="Photo from a championship win">
+          <button class="photo-open" type="button" aria-label="View larger: The team cheering and lifting a trophy together after a win, with family and friends celebrating around them"><img src="images/swimming-team-win.jpg" alt="The team cheering and lifting a trophy together after a win, with family and friends celebrating around them" width="960" height="1280" loading="lazy"></button>
+        </div>
+        <div class="dialog-body">
+          <p class="label">Synchronised swimming · 2012–2024</p>
+          <h3 id="work-swimming-title">Champions</h3>
+          <p>Celebrating a championship win with the team, surrounded by the families and friends who cheered them on.</p>
+          <p>Twelve years of synchronised swimming taught discipline, teamwork and how to perform under pressure. Through all that training and competition, the team became a five-time champion.</p>
+        </div>
+      </dialog>
+
+      <dialog class="project-dialog dialog-gallery" id="work-moc" aria-labelledby="work-moc-title">
+        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+        <div class="photo-strip" aria-label="Slides from the project report">
+          <button class="photo-open" type="button" aria-label="View larger: Report cover: a hand holding up a glass ring, beside the Ministry of Culture logo"><img src="images/moc-cover.jpg" alt="Report cover: a hand holding up a glass ring, beside the Ministry of Culture logo" width="1600" height="900" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: Slide on moving 14 websites to a local cloud in 36 hours"><img src="images/moc-migration.jpg" alt="Slide on moving 14 websites to a local cloud in 36 hours" width="1600" height="900" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: Slide on setting up a ticketing system for change requests"><img src="images/moc-tickets.jpg" alt="Slide on setting up a ticketing system for change requests" width="1600" height="900" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: Slide on the explainer video and presentation for the Odoo system"><img src="images/moc-odoo.jpg" alt="Slide on the explainer video and presentation for the Odoo system" width="1600" height="900" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: Bar chart of change requests per month, from October to January"><img src="images/moc-chart.jpg" alt="Bar chart of change requests per month, from October to January" width="1600" height="900" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: Slide with the plans for 2025, including 25 new websites"><img src="images/moc-plan.jpg" alt="Slide with the plans for 2025, including 25 new websites" width="1600" height="900" loading="lazy"></button>
+        </div>
+        <div class="dialog-body">
+          <p class="label">Project assisting · Progress report</p>
+          <h3 id="work-moc-title">Ministry of Culture Incubators Project</h3>
+          <p>A project for the Ministry of Culture, shown here as an example of project assisting work. This report presents what the team achieved during the year and the plans for the next one.</p>
+          <dl class="dialog-facts">
+            <div>
+              <dt class="label">Cloud move</dt>
+              <dd>14 websites moved to a local cloud in just 36 hours, with no interruption to work. A move like this would normally take around a month.</dd>
+            </div>
+            <div>
+              <dt class="label">Change requests</dt>
+              <dd>120 requests received, and every one completed before its agreed deadline.</dd>
+            </div>
+            <div>
+              <dt class="label">Tickets</dt>
+              <dd>A ticketing system set up so every request is organised, answered and kept on record for the different departments.</dd>
+            </div>
+            <div>
+              <dt class="label">Training</dt>
+              <dd>An explainer video and presentation showing people how to use the Odoo system with confidence.</dd>
+            </div>
+            <div>
+              <dt class="label">Next</dt>
+              <dd>25 new websites, built for performance, stability and a better experience for their users.</dd>
+            </div>
+          </dl>
+        </div>
+      </dialog>
+
+      <dialog class="project-dialog dialog-gallery" id="work-soft-damage" aria-labelledby="work-soft-damage-title">
+        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+        <div class="photo-strip" aria-label="Photos from the exhibition">
+          <button class="photo-open" type="button" aria-label="View larger: Soft Damage exhibition cover"><img src="images/soft-damage-cover.jpg" alt="Soft Damage exhibition cover: the title in tall green letters above a crumpled pink petal" width="1130" height="1600" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: The gallery room with colourful paintings on white walls and a green carpet"><img src="images/soft-damage-room.jpg" alt="The gallery room with colourful paintings on white walls and a green carpet" width="710" height="810" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: Sweet Revenge and Soft Damage canvases beside a pink bird skeleton painting and a large green crocodile painting"><img src="images/soft-damage-wall.jpg" alt="Sweet Revenge and Soft Damage canvases beside a pink bird skeleton painting and a large green crocodile painting" width="712" height="810" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: A pink and black portrait painting next to a deep red textured canvas"><img src="images/soft-damage-portraits.jpg" alt="A pink and black portrait painting next to a deep red textured canvas" width="710" height="806" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: The gallery window at night with a pink Step Into Wealth light box hanging inside"><img src="images/soft-damage-window.jpg" alt="The gallery window at night with a pink Step Into Wealth light box hanging inside" width="712" height="806" loading="lazy"></button>
+        </div>
+        <div class="dialog-body">
+          <p class="label"><span class="caps">AK Gallery Berlin</span> · Group exhibition</p>
+          <h3 id="work-soft-damage-title">Soft Damage</h3>
+          <p><em>Not all damage is visible. Not all violence is loud.</em></p>
+          <p>Soft Damage is a group exhibition at AK Gallery in Berlin, shown here as an example of the work at the gallery. It explores the quiet tension between beauty and discomfort, tenderness and force, vulnerability and control.</p>
+          <p>Everything looks inviting at first: bright colours, glossy surfaces, soft bodies. Look a little longer, and something starts to hurt. Across painting, photography, neon and mixed media, six artists show a quiet kind of harm, wrapped in colour, humour and beauty, and the tenderness that lives in what is broken.</p>
         </div>
       </dialog>
     </section>

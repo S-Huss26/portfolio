@@ -1221,6 +1221,27 @@
 
       .project-dialog[open] { grid-template-columns: 1fr; }
 
+      /* Phones: a little less air between sections, so the page keeps its rhythm */
+      :root { --section: 64px; }
+
+      /* Phones: the work example sits under the entry at full width, so it reads as a real photo */
+      .xp-example { grid-column: 1 / -1; margin-top: 14px; gap: 10px; }
+      .xp-example-cover { width: 100%; }
+      .xp-example-cover:not([style]) ,
+      .xp-example-cover[style*="3 / 4"] { width: 72%; }
+      .xp-example-text strong { font-size: 22px; }
+
+      /* Phones: panels open almost edge to edge, and each photo fills the width */
+      .project-dialog,
+      .project-dialog.dialog-gallery { width: calc(100% - 16px); max-height: calc(100% - 16px); }
+      .photo-strip { gap: 8px; padding: 8px; }
+      /* Mixed photo series keep one shared height (tall enough to fill the screen width for portraits) */
+      .photo-strip img { height: min(62vh, 112vw); }
+      /* Slide decks: each slide fills the width, whole, with the next one peeking in */
+      #work-moc .photo-open { width: 88%; }
+      #work-moc .photo-strip img { width: 100%; height: auto; }
+      .dialog-body { padding: 24px 20px 28px; }
+
       .lightbox-stage { padding: 56px 8px 120px; }
       .lightbox-img { max-height: calc(100dvh - 176px); }
       .lightbox-prev,

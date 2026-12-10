@@ -931,7 +931,7 @@
     .xp-item.is-flash { animation: xp-flash 1.8s ease-out; }
 
     /* ---------- Experience ---------- */
-    #work { border-top: 1px solid var(--line); }
+    .experience { border-top: 1px solid var(--line); }
 
     .xp-list {
       margin: 0;
@@ -1259,9 +1259,9 @@
   <nav class="nav" aria-label="Main navigation">
     <a class="nav-home" href="#home" aria-label="Back to top">SH</a>
     <div class="nav-links" id="nav-links">
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="theme-toggle" type="button" aria-label="Switch between night and daylight theme">
@@ -1325,6 +1325,145 @@
             </a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- WORK: copy an <a class="project"> block to add a project.
+         Set href to the project link, and replace the .art div with an <img> for a screenshot. -->
+    <section class="section wrap" id="work">
+      <header class="section-head reveal">
+        <p class="label">Selected projects</p>
+        <h2>Projects with a purpose.</h2>
+      </header>
+
+      <div class="work-grid">
+        <a class="project reveal" href="#project-snooze" data-dialog="project-snooze">
+          <div class="cover cover-logo" style="--logo-bg:#e4aca8">
+            <img src="images/snooze-homewear-square.png" alt="Snooze Homewear logo in cream lettering on a dusty pink background" width="459" height="459">
+          </div>
+          <div class="project-info">
+            <h3><span>Snooze Homewear</span></h3>
+          </div>
+          <p class="project-desc">Logo design for Snooze, a homewear brand.</p>
+          <span class="project-more">Read more <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a class="project reveal" href="#project-two" data-dialog="project-two">
+          <div class="cover">
+            <img src="images/grandmas-street-driver.jpg" alt="A man resting his arm on the open window of a white truck, under the shade of a tree" width="1800" height="1200" loading="lazy" style="object-position: 74% 50%">
+          </div>
+          <div class="project-info">
+            <h3><span>One Street, Many Lives</span></h3>
+          </div>
+          <p class="project-desc">Street photography of the different lives that cross on her grandmother’s street.</p>
+          <span class="project-more">Read more <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a class="project reveal" href="#project-three" data-dialog="project-three">
+          <div class="cover"><div class="art art-slice" aria-hidden="true"><span>Slice and Spice</span></div></div>
+          <div class="project-info">
+            <h3><span>Slice and Spice</span></h3>
+          </div>
+          <p class="project-desc">A university project: a TV cooking show concept that explores the world through its traditional dishes.</p>
+          <span class="project-more">Read more <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </div>
+
+      <!-- PROJECT DETAILS: the panel that opens when a project is clicked.
+           Replace the [bracketed] text with the story of each project. -->
+      <dialog class="project-dialog" id="project-snooze" aria-labelledby="project-snooze-title">
+        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+        <div class="dialog-media cover-logo" style="--logo-bg:#e4aca8">
+          <img src="images/snooze-homewear-square.png" alt="Snooze Homewear logo in cream lettering on a dusty pink background" width="459" height="459">
+        </div>
+        <div class="dialog-body">
+          <p class="label">Logo design</p>
+          <h3 id="project-snooze-title">Snooze Homewear</h3>
+          <p>A deep understanding of what “sleep quality” means requires a cross-domain investigation. Human sleep behaviour, and with it the character of sleep itself, relies on several factors, both physiological and mental. These aspects should be investigated by clinical and technical experts alike, and they affect every person during every phase of their life.</p>
+          <p>That is why Snooze was created. Snooze makes sure the rich quality of its sleepwear supports a good night’s sleep, with a range of sizes and designs so every customer sleeps comfortably.</p>
+        </div>
+      </dialog>
+
+      <dialog class="project-dialog dialog-gallery" id="project-two" aria-labelledby="project-two-title">
+        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+        <div class="photo-strip" aria-label="Photos from the series">
+          <button class="photo-open" type="button" aria-label="View larger: A man resting his arm on the open window of a white truck, under the shade of a tree"><img src="images/grandmas-street-driver.jpg" alt="A man resting his arm on the open window of a white truck, under the shade of a tree" width="1800" height="1200" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: Three schoolgirls walking arm in arm down a shaded street"><img src="images/grandmas-street-girls.jpg" alt="Three schoolgirls walking arm in arm down a shaded street" width="1200" height="1800" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: The same three schoolgirls laughing together as they pass an old parked car"><img src="images/grandmas-street-girls-laughing.jpg" alt="The same three schoolgirls laughing together as they pass an old parked car" width="1200" height="1800" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: A woman in a patterned orange dress and dark headscarf standing on the pavement between trees and parked cars"><img src="images/grandmas-street-neighbour.jpg" alt="A woman in a patterned orange dress and dark headscarf standing on the pavement between trees and parked cars" width="1172" height="1800" loading="lazy"></button>
+          <button class="photo-open" type="button" aria-label="View larger: A man with a backpack and a small child in green hurrying across the street between parked cars"><img src="images/grandmas-street-crossing.jpg" alt="A man with a backpack and a small child in green hurrying across the street between parked cars" width="1800" height="1200" loading="lazy"></button>
+        </div>
+        <div class="dialog-body">
+          <p class="label">Street photography</p>
+          <h3 id="project-two-title">One Street, Many Lives</h3>
+          <p>Every day, one small street holds a hundred different stories. Schoolgirls laugh as they walk home arm in arm, a neighbour pauses under the trees to watch the world go by, a man and a small child hurry between the parked cars, and a driver rests at the wheel of his truck. They share the same pavement and the same shade, yet each of them is living a completely different life.</p>
+          <p>The series captures the people who pass through her grandmother’s street, just as they are. The photos are taken from a distance, letting the moments happen naturally and framing each person with the trees, cars and gateways around them, so the street itself becomes the stage where these lives briefly cross.</p>
+          <p>The project is about noticing. The most familiar places are often the ones that stop being seen, yet every ordinary corner is full of people worth paying attention to.</p>
+        </div>
+      </dialog>
+
+      <dialog class="project-dialog" id="project-three" aria-labelledby="project-three-title">
+        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+        <div class="dialog-media"><div class="art art-slice" aria-hidden="true"><span>Slice and Spice</span></div></div>
+        <div class="dialog-body">
+          <p class="label">University project · <span class="caps">TV</span> show concept</p>
+          <h3 id="project-three-title">Slice and Spice</h3>
+          <p>Slice and Spice is a cooking show that educates while it entertains. Each episode visits a different country through its traditional dishes, teaching viewers about the culinary heritage behind every recipe.</p>
+          <p>The pilot episode is planned around Portuguese cuisine, with guest chefs Gordon Ramsay and Christina Tosi cooking Francesinha, Cataplana and Bolo do Caco.</p>
+          <dl class="dialog-facts">
+            <div>
+              <dt class="label">Format</dt>
+              <dd>90 minutes in four segments: meeting the guests, the story behind each dish, cooking, and plating and eating the traditional way</dd>
+            </div>
+            <div>
+              <dt class="label">Breaks</dt>
+              <dd>Two three-minute breaks, halfway through cooking and after it, to build anticipation for the final dish</dd>
+            </div>
+            <div>
+              <dt class="label">Audience</dt>
+              <dd>Home cooks looking for inspiration, people moving abroad, and food lovers who enjoy dishes from other countries</dd>
+            </div>
+            <div>
+              <dt class="label">Platform</dt>
+              <dd>Food Network at 6pm, when viewers are home from work and can cook along</dd>
+            </div>
+          </dl>
+          <p>The goal is to celebrate cultural diversity and leave viewers inspired to try cuisines from around the world.</p>
+          <p>Slice and Spice began as a university project, with the hope of one day bringing it to life for real.</p>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ABOUT: short bio, quick facts and skills -->
+    <section class="section wrap about" id="about">
+      <header class="section-head reveal">
+        <p class="label">About</p>
+        <h2>Curious by nature.</h2>
+      </header>
+
+      <div class="about-body">
+        <div class="about-copy reveal">
+          <p>University student working in the art field, across event curation, marketing and project assisting.</p>
+          <p>Always looking to expand horizons and grow knowledge in every field.</p>
+        </div>
+
+        <dl class="facts reveal">
+          <div>
+            <dt class="label">Currently</dt>
+            <dd>University student / Gallery assistant</dd>
+          </div>
+          <div>
+            <dt class="label">Education</dt>
+            <dd>SRH University</dd>
+            <dd class="facts-note">Previously ESLSCA University, Egypt</dd>
+          </div>
+        </dl>
+
+        <ul class="chips reveal" aria-label="Skills">
+          <li><a href="#xp-gallery" data-flash>Event curation</a></li>
+          <li><a href="#xp-gallery" data-flash>Marketing</a></li>
+          <li><a href="#xp-projects" data-flash>Project assisting</a></li>
+        </ul>
       </div>
     </section>
 
@@ -1440,145 +1579,6 @@
           <p><em>Not all damage is visible. Not all violence is loud.</em></p>
           <p>Soft Damage is a group exhibition at AK Gallery in Berlin, shown here as an example of the work at the gallery. It explores the quiet tension between beauty and discomfort, tenderness and force, vulnerability and control.</p>
           <p>Everything looks inviting at first: bright colours, glossy surfaces, soft bodies. Look a little longer, and something starts to hurt. Across painting, photography, neon and mixed media, six artists show a quiet kind of harm, wrapped in colour, humour and beauty, and the tenderness that lives in what is broken.</p>
-        </div>
-      </dialog>
-    </section>
-
-    <!-- ABOUT: short bio, quick facts and skills -->
-    <section class="section wrap about" id="about">
-      <header class="section-head reveal">
-        <p class="label">About</p>
-        <h2>Curious by nature.</h2>
-      </header>
-
-      <div class="about-body">
-        <div class="about-copy reveal">
-          <p>University student working in the art field, across event curation, marketing and project assisting.</p>
-          <p>Always looking to expand horizons and grow knowledge in every field.</p>
-        </div>
-
-        <dl class="facts reveal">
-          <div>
-            <dt class="label">Currently</dt>
-            <dd>University student / Gallery assistant</dd>
-          </div>
-          <div>
-            <dt class="label">Education</dt>
-            <dd>SRH University</dd>
-            <dd class="facts-note">Previously ESLSCA University, Egypt</dd>
-          </div>
-        </dl>
-
-        <ul class="chips reveal" aria-label="Skills">
-          <li><a href="#xp-gallery" data-flash>Event curation</a></li>
-          <li><a href="#xp-gallery" data-flash>Marketing</a></li>
-          <li><a href="#xp-projects" data-flash>Project assisting</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- WORK: copy an <a class="project"> block to add a project.
-         Set href to the project link, and replace the .art div with an <img> for a screenshot. -->
-    <section class="section wrap" id="work">
-      <header class="section-head reveal">
-        <p class="label">Selected projects</p>
-        <h2>Projects with a purpose.</h2>
-      </header>
-
-      <div class="work-grid">
-        <a class="project reveal" href="#project-snooze" data-dialog="project-snooze">
-          <div class="cover cover-logo" style="--logo-bg:#e4aca8">
-            <img src="images/snooze-homewear-square.png" alt="Snooze Homewear logo in cream lettering on a dusty pink background" width="459" height="459">
-          </div>
-          <div class="project-info">
-            <h3><span>Snooze Homewear</span></h3>
-          </div>
-          <p class="project-desc">Logo design for Snooze, a homewear brand.</p>
-          <span class="project-more">Read more <span aria-hidden="true">&rarr;</span></span>
-        </a>
-
-        <a class="project reveal" href="#project-two" data-dialog="project-two">
-          <div class="cover">
-            <img src="images/grandmas-street-driver.jpg" alt="A man resting his arm on the open window of a white truck, under the shade of a tree" width="1800" height="1200" loading="lazy" style="object-position: 74% 50%">
-          </div>
-          <div class="project-info">
-            <h3><span>One Street, Many Lives</span></h3>
-          </div>
-          <p class="project-desc">Street photography of the different lives that cross on her grandmother’s street.</p>
-          <span class="project-more">Read more <span aria-hidden="true">&rarr;</span></span>
-        </a>
-
-        <a class="project reveal" href="#project-three" data-dialog="project-three">
-          <div class="cover"><div class="art art-slice" aria-hidden="true"><span>Slice and Spice</span></div></div>
-          <div class="project-info">
-            <h3><span>Slice and Spice</span></h3>
-          </div>
-          <p class="project-desc">A university project: a TV cooking show concept that explores the world through its traditional dishes.</p>
-          <span class="project-more">Read more <span aria-hidden="true">&rarr;</span></span>
-        </a>
-      </div>
-
-      <!-- PROJECT DETAILS: the panel that opens when a project is clicked.
-           Replace the [bracketed] text with the story of each project. -->
-      <dialog class="project-dialog" id="project-snooze" aria-labelledby="project-snooze-title">
-        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
-        <div class="dialog-media cover-logo" style="--logo-bg:#e4aca8">
-          <img src="images/snooze-homewear-square.png" alt="Snooze Homewear logo in cream lettering on a dusty pink background" width="459" height="459">
-        </div>
-        <div class="dialog-body">
-          <p class="label">Logo design</p>
-          <h3 id="project-snooze-title">Snooze Homewear</h3>
-          <p>A deep understanding of what “sleep quality” means requires a cross-domain investigation. Human sleep behaviour, and with it the character of sleep itself, relies on several factors, both physiological and mental. These aspects should be investigated by clinical and technical experts alike, and they affect every person during every phase of their life.</p>
-          <p>That is why Snooze was created. Snooze makes sure the rich quality of its sleepwear supports a good night’s sleep, with a range of sizes and designs so every customer sleeps comfortably.</p>
-        </div>
-      </dialog>
-
-      <dialog class="project-dialog dialog-gallery" id="project-two" aria-labelledby="project-two-title">
-        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
-        <div class="photo-strip" aria-label="Photos from the series">
-          <button class="photo-open" type="button" aria-label="View larger: A man resting his arm on the open window of a white truck, under the shade of a tree"><img src="images/grandmas-street-driver.jpg" alt="A man resting his arm on the open window of a white truck, under the shade of a tree" width="1800" height="1200" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: Three schoolgirls walking arm in arm down a shaded street"><img src="images/grandmas-street-girls.jpg" alt="Three schoolgirls walking arm in arm down a shaded street" width="1200" height="1800" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: The same three schoolgirls laughing together as they pass an old parked car"><img src="images/grandmas-street-girls-laughing.jpg" alt="The same three schoolgirls laughing together as they pass an old parked car" width="1200" height="1800" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: A woman in a patterned orange dress and dark headscarf standing on the pavement between trees and parked cars"><img src="images/grandmas-street-neighbour.jpg" alt="A woman in a patterned orange dress and dark headscarf standing on the pavement between trees and parked cars" width="1172" height="1800" loading="lazy"></button>
-          <button class="photo-open" type="button" aria-label="View larger: A man with a backpack and a small child in green hurrying across the street between parked cars"><img src="images/grandmas-street-crossing.jpg" alt="A man with a backpack and a small child in green hurrying across the street between parked cars" width="1800" height="1200" loading="lazy"></button>
-        </div>
-        <div class="dialog-body">
-          <p class="label">Street photography</p>
-          <h3 id="project-two-title">One Street, Many Lives</h3>
-          <p>Every day, one small street holds a hundred different stories. Schoolgirls laugh as they walk home arm in arm, a neighbour pauses under the trees to watch the world go by, a man and a small child hurry between the parked cars, and a driver rests at the wheel of his truck. They share the same pavement and the same shade, yet each of them is living a completely different life.</p>
-          <p>The series captures the people who pass through her grandmother’s street, just as they are. The photos are taken from a distance, letting the moments happen naturally and framing each person with the trees, cars and gateways around them, so the street itself becomes the stage where these lives briefly cross.</p>
-          <p>The project is about noticing. The most familiar places are often the ones that stop being seen, yet every ordinary corner is full of people worth paying attention to.</p>
-        </div>
-      </dialog>
-
-      <dialog class="project-dialog" id="project-three" aria-labelledby="project-three-title">
-        <button class="dialog-close" type="button" aria-label="Close">&times;</button>
-        <div class="dialog-media"><div class="art art-slice" aria-hidden="true"><span>Slice and Spice</span></div></div>
-        <div class="dialog-body">
-          <p class="label">University project · <span class="caps">TV</span> show concept</p>
-          <h3 id="project-three-title">Slice and Spice</h3>
-          <p>Slice and Spice is a cooking show that educates while it entertains. Each episode visits a different country through its traditional dishes, teaching viewers about the culinary heritage behind every recipe.</p>
-          <p>The pilot episode is planned around Portuguese cuisine, with guest chefs Gordon Ramsay and Christina Tosi cooking Francesinha, Cataplana and Bolo do Caco.</p>
-          <dl class="dialog-facts">
-            <div>
-              <dt class="label">Format</dt>
-              <dd>90 minutes in four segments: meeting the guests, the story behind each dish, cooking, and plating and eating the traditional way</dd>
-            </div>
-            <div>
-              <dt class="label">Breaks</dt>
-              <dd>Two three-minute breaks, halfway through cooking and after it, to build anticipation for the final dish</dd>
-            </div>
-            <div>
-              <dt class="label">Audience</dt>
-              <dd>Home cooks looking for inspiration, people moving abroad, and food lovers who enjoy dishes from other countries</dd>
-            </div>
-            <div>
-              <dt class="label">Platform</dt>
-              <dd>Food Network at 6pm, when viewers are home from work and can cook along</dd>
-            </div>
-          </dl>
-          <p>The goal is to celebrate cultural diversity and leave viewers inspired to try cuisines from around the world.</p>
-          <p>Slice and Spice began as a university project, with the hope of one day bringing it to life for real.</p>
         </div>
       </dialog>
     </section>

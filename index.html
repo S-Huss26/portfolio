@@ -1075,16 +1075,6 @@
       gap: 10px;
     }
 
-    .copy-email {
-      padding: 4px 0;
-      border: 0;
-      background: none;
-      color: #f0cf8a;
-      font: 400 13px var(--mono);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
 
     .contact .button {
       background: #f0cf8a;
@@ -1616,7 +1606,6 @@
           <a class="button" href="mailto:sharifaksameh@gmail.com?subject=Hello%20Sharifa">
             sharifaksameh@gmail.com
           </a>
-          <button class="copy-email" type="button" data-email="sharifaksameh@gmail.com">Copy email</button>
         </div>
       </div>
 
@@ -1662,25 +1651,6 @@
           target.classList.add('is-flash');
         });
       });
-
-      /* Email: copy the address, for when no mail app opens */
-      var copyBtn = document.querySelector('.copy-email');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var email = copyBtn.getAttribute('data-email');
-          function done() {
-            copyBtn.textContent = 'Copied!';
-            setTimeout(function () { copyBtn.textContent = 'Copy email'; }, 1800);
-          }
-          /* If copying is blocked, show the address so it can be selected by hand */
-          function fallback() { copyBtn.textContent = email; }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(done, fallback);
-          } else {
-            fallback();
-          }
-        });
-      }
 
       /* Top bar: clear at the top of the page, solid after scrolling */
       var nav = document.querySelector('.nav');

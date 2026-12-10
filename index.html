@@ -658,25 +658,29 @@
     .project-more span { transition: transform 300ms var(--ease); }
     .project:hover .project-more span { transform: translateX(4px); }
 
-    /* Projects run as a vertical list: picture on the left, text on the right */
+    /* Projects run as a vertical list: a wide picture on the left, text centred beside it */
+    .project .cover { aspect-ratio: 3 / 2; }
+
     @media (min-width: 641px) {
       .work-grid { display: block; border-bottom: 1px solid var(--line); }
 
       .project {
         display: grid;
         grid-template-columns: repeat(12, 1fr);
-        grid-template-rows: auto auto auto 1fr;
+        grid-template-rows: 1fr auto auto auto 1fr;
         column-gap: 24px;
-        padding-block: clamp(22px, 2.6vw, 34px);
+        padding-block: clamp(24px, 3vw, 40px);
         border-top: 1px solid var(--line);
       }
 
-      .project .cover { grid-column: 1 / span 4; grid-row: 1 / -1; }
+      .project .cover { grid-column: 1 / span 5; grid-row: 1 / -1; }
       .project-info,
       .project-desc,
-      .project-more { grid-column: 5 / span 7; }
-      .project-info { padding-top: 0; }
-      .project-more { justify-self: start; }
+      .project-more { grid-column: 7 / -1; }
+      .project-info { grid-row: 2; padding-top: 0; }
+      .project-desc { grid-row: 3; padding-top: 10px; font-size: 18px; }
+      .project-more { grid-row: 4; justify-self: start; margin-top: 16px; }
+      .project h3 { font-size: clamp(30px, 3.2vw, 44px); }
     }
 
     /* ---------- Project detail panel ---------- */
@@ -997,18 +1001,20 @@
       cursor: pointer;
     }
 
+    /* The whole picture shows, never cropped, on a soft mat inside a 4:3 frame */
     .xp-example-cover {
       display: block;
-      aspect-ratio: 1;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
+      padding: 14px;
       border-radius: var(--radius);
-      background: #fff;
+      background: var(--surface);
     }
 
     .xp-example-cover img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       transition: transform 900ms var(--ease);
     }
 
@@ -1140,10 +1146,10 @@
       .about-copy { grid-column: 1 / span 7; }
 
       .xp-list { grid-template-columns: repeat(2, 1fr); }
-      .project .cover { grid-column: 1 / span 5; }
+      .project .cover { grid-column: 1 / span 6; }
       .project-info,
       .project-desc,
-      .project-more { grid-column: 6 / -1; }
+      .project-more { grid-column: 7 / -1; }
       .facts { grid-column: 9 / -1; }
       .chips { grid-column: 1 / -1; }
 
@@ -1353,7 +1359,7 @@
       <ol class="xp-list">
         <li class="xp-item reveal" id="xp-gallery">
           <button class="xp-example" type="button" data-dialog="work-soft-damage" aria-label="See an example: Soft Damage, a group exhibition at AK Gallery">
-            <span class="xp-example-cover"><img src="images/soft-damage-card.jpg" alt="The crumpled pink petal artwork from the Soft Damage exhibition cover" width="960" height="960" loading="lazy"></span>
+            <span class="xp-example-cover"><img src="images/soft-damage-cover.jpg" alt="Soft Damage exhibition cover: the title in tall green letters above a crumpled pink petal" width="1130" height="1600" loading="lazy"></span>
           </button>
           <div class="xp-body">
             <h3>Gallery assistant</h3>
@@ -1365,7 +1371,7 @@
 
         <li class="xp-item reveal" id="xp-projects">
           <button class="xp-example" type="button" data-dialog="work-moc" aria-label="See an example: Ministry of Culture Incubators Project">
-            <span class="xp-example-cover" style="--ratio:16 / 9"><img src="images/moc-cover.jpg" alt="Project report cover: a hand holding up a glass ring, beside the Ministry of Culture logo" width="1600" height="900" loading="lazy" style="object-position: 92% 50%"></span>
+            <span class="xp-example-cover" style="--ratio:16 / 9"><img src="images/moc-cover.jpg" alt="Project report cover: a hand holding up a glass ring, beside the Ministry of Culture logo" width="1600" height="900" loading="lazy"></span>
           </button>
           <div class="xp-body">
             <h3>Project assisting</h3>

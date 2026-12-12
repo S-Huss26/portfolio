@@ -49,18 +49,18 @@
       --nav-bg: rgba(22, 7, 9, 0.88);
     }
 
-    /* Optional daylight version: champagne */
+    /* Optional daylight version: the golden yellow of the buttons, with burgundy text */
     :root[data-theme="light"] {
       color-scheme: light;
-      --bg: #ecdcc0;
-      --surface: #e0c9a2;
-      --ink: #2c0b14;
-      --muted: #5c4134;
-      --line: rgba(44, 11, 20, 0.18);
+      --bg: #f0cf8a;
+      --surface: #e8c070;
+      --ink: #5a1424;
+      --muted: #7a3341;
+      --line: rgba(90, 20, 36, 0.22);
       --accent: #7e2a3a;
       --on-accent: #f6ecdc;
-      --label: #7a441a;
-      --nav-bg: rgba(236, 220, 192, 0.9);
+      --label: #7e2a3a;
+      --nav-bg: rgba(240, 207, 138, 0.92);
     }
 
     :root {
@@ -494,6 +494,9 @@
       white-space: nowrap;
       transition: transform 300ms var(--ease), box-shadow 300ms ease;
     }
+
+    /* The champagne theme keeps the same golden buttons as the dark theme */
+    :root[data-theme="light"] .button { background: #f0cf8a; color: #2a0a12; }
 
     .button svg {
       width: 16px;

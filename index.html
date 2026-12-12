@@ -930,6 +930,49 @@
     }
     .xp-item.is-flash { animation: xp-flash 1.8s ease-out; }
 
+
+    /* ---------- Skills ---------- */
+    .skills { border-top: 1px solid var(--line); }
+
+    .skills-body {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 48px 24px;
+    }
+
+    .skill-groups {
+      grid-column: 4 / span 6;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 24px;
+    }
+
+    .skill-group .label,
+    .languages .label { margin-bottom: 12px; font-weight: 400; }
+
+    .skill-group li {
+      padding-block: 9px;
+      border-top: 1px solid var(--line);
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .skill-group abbr { text-decoration: none; }
+
+    .languages { grid-column: 10 / span 3; }
+
+    .languages dl > div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-block: 9px;
+      border-top: 1px solid var(--line);
+    }
+
+    .languages dt { font-size: 17px; }
+    .languages dd { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
     /* ---------- Experience ---------- */
     .experience { border-top: 1px solid var(--line); }
 
@@ -1125,6 +1168,8 @@
       .xp-example { grid-column: 1 / span 4; }
       .facts { grid-column: 9 / -1; }
       .chips { grid-column: 1 / -1; }
+      .skill-groups { grid-column: 1 / span 8; }
+      .languages { grid-column: 9 / -1; }
 
       .contact-lead,
       .contact-actions { grid-column: 1 / -1; justify-self: start; justify-items: start; }
@@ -1208,6 +1253,10 @@
       .about-copy,
       .facts { grid-column: 1 / -1; }
 
+      .skill-groups,
+      .languages { grid-column: 1 / -1; }
+      .skill-groups { grid-template-columns: 1fr; gap: 32px; }
+
       /* Phones: picture on top, text below, as a plain stack (Safari mis-sizes the square picture inside a scrolling grid) */
       .project-dialog[open] { display: block; }
 
@@ -1262,6 +1311,7 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="theme-toggle" type="button" aria-label="Switch between night and daylight theme">
@@ -1586,6 +1636,62 @@
         </div>
       </dialog>
     </section>
+
+    <!-- SKILLS: add an <li> to a group, or a new <div class="skill-group"> block -->
+    <section class="section wrap skills" id="skills">
+      <header class="section-head reveal">
+        <p class="label">Skills</p>
+        <h2>Skills and languages.</h2>
+      </header>
+
+      <div class="skills-body">
+        <div class="skill-groups reveal">
+          <div class="skill-group">
+            <h3 class="label">Events and curation</h3>
+            <ul>
+              <li>Event planning</li>
+              <li>Exhibition curation</li>
+              <li>Representing the gallery at events</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="label">Marketing and creative</h3>
+            <ul>
+              <li>Marketing</li>
+              <li>Logo design</li>
+              <li>Street photography</li>
+              <li><span class="caps">TV</span> show concept development</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="label">Project support</h3>
+            <ul>
+              <li>Project planning</li>
+              <li>Organising meetings</li>
+              <li>Progress reporting</li>
+              <li><abbr title="Information technology">IT</abbr> assistance</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="label">Personal</h3>
+            <ul>
+              <li>Teamwork</li>
+              <li>Discipline and commitment</li>
+              <li>Performing under pressure</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="languages reveal">
+          <h3 class="label">Languages</h3>
+          <dl>
+            <div><dt>English</dt><dd>Fluent</dd></div>
+            <div><dt>Arabic</dt><dd>Fluent</dd></div>
+            <div><dt>German</dt><dd>A1.2</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- CONTACT: replace the email address and the social links -->
@@ -1832,7 +1938,7 @@
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
 
-      ['work', 'about', 'experience', 'contact'].forEach(function (id) {
+      ['work', 'about', 'experience', 'skills', 'contact'].forEach(function (id) {
         spy.observe(document.getElementById(id));
       });
     })();

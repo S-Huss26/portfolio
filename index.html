@@ -1043,7 +1043,13 @@
       transition: transform 900ms var(--ease);
     }
 
-    .xp-example:hover .xp-example-cover img { transform: scale(1.04); }
+    .xp-example-cover { position: relative; }
+
+    .xp-example:hover .xp-example-cover img,
+    .xp-example:hover .xp-example-cover .art { transform: scale(1.04); }
+
+    /* A tall poster shown whole inside a square project cover */
+    .cover-poster > img { inset: 6%; width: 88%; height: 88%; object-fit: contain; }
 
     .xp-example-text {
       font-family: var(--mono);
@@ -1486,12 +1492,14 @@
           <span class="project-more">Read more <span aria-hidden="true">&rarr;</span></span>
         </a>
 
-        <a class="project reveal" href="#project-three" data-dialog="project-three">
-          <div class="cover"><div class="art art-slice" aria-hidden="true"><span>Slice and Spice</span></div></div>
-          <div class="project-info">
-            <h3><span>Slice and Spice</span></h3>
+        <a class="project reveal" href="#work-soft-damage" data-dialog="work-soft-damage">
+          <div class="cover cover-logo cover-poster" style="--logo-bg:#fff">
+            <img src="images/soft-damage-cover.jpg" alt="Soft Damage exhibition cover: the title in tall green letters above a crumpled pink petal" width="1130" height="1600" loading="lazy">
           </div>
-          <p class="project-desc">A university project: a TV cooking show concept that explores the world through its traditional dishes.</p>
+          <div class="project-info">
+            <h3><span>Soft Damage</span></h3>
+          </div>
+          <p class="project-desc">A group exhibition at AK Gallery in Berlin, on the quiet tension between beauty and discomfort.</p>
           <span class="project-more">Read more <span aria-hidden="true">&rarr;</span></span>
         </a>
       </div>
@@ -1575,9 +1583,9 @@
             <p class="xp-place">AK Gallery</p>
             <p>Event planning and curation, marketing, and IT assistance. Attended many events on behalf of the gallery.</p>
           </div>
-          <button class="xp-example" type="button" data-dialog="work-soft-damage" aria-label="See an example: Soft Damage, a group exhibition at AK Gallery">
-            <span class="xp-example-cover"><img src="images/soft-damage-cover.jpg" alt="Soft Damage exhibition cover: the title in tall green letters above a crumpled pink petal" width="1130" height="1600" loading="lazy"></span>
-            <span class="xp-example-text"><strong>Soft Damage</strong>See an example &rarr;</span>
+          <button class="xp-example" type="button" data-dialog="project-three" aria-label="See an example: Slice and Spice, a TV cooking show concept">
+            <span class="xp-example-cover" style="--ratio:16 / 9"><span class="art art-slice" aria-hidden="true"><span>Slice and Spice</span></span></span>
+            <span class="xp-example-text"><strong>Slice and Spice</strong>See an example &rarr;</span>
           </button>
         </li>
 

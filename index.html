@@ -125,12 +125,11 @@
 
     .skip-link:focus { transform: none; }
 
-    /* Typewriter labels, lowercase like the mood board caption */
+    /* Typewriter labels, in sentence case */
     .label {
       font-family: var(--mono);
       font-size: 13px;
       letter-spacing: 0.02em;
-      text-transform: lowercase;
       color: var(--label);
     }
 
@@ -651,7 +650,6 @@
       margin-top: 12px;
       font-family: var(--mono);
       font-size: 13px;
-      text-transform: lowercase;
       color: var(--label);
     }
 
@@ -902,6 +900,8 @@
 
     .facts dt { margin-bottom: 2px; }
     .facts-note { margin-top: 4px; font-size: 0.9em; color: var(--muted); }
+    .facts-sub { margin-top: 16px; margin-bottom: 2px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
+    .facts dt + .facts-sub { margin-top: 6px; }
 
     .chips {
       display: flex;
@@ -1014,7 +1014,7 @@
     }
 
 
-    /* Keeps a name like AK in capitals inside a lowercase label */
+    /* Keeps a name like AK in capitals inside a label */
     .label .caps { text-transform: none; }
 
     /* ---------- Contact ---------- */
@@ -1454,9 +1454,12 @@
           </div>
           <div>
             <dt class="label">Education</dt>
+            <dd class="facts-sub">Bachelor&rsquo;s &middot; Ongoing</dd>
             <dd>SRH University</dd>
             <dd class="facts-note">Previously ESLSCA University, Egypt</dd>
-            <dd class="facts-note">IGCSEs at SVS, Cairo, Egypt</dd>
+            <dd class="facts-sub">School</dd>
+            <dd>SVS, Cairo, Egypt</dd>
+            <dd class="facts-note">IGCSEs</dd>
           </div>
         </dl>
 
@@ -1484,7 +1487,7 @@
           </div>
           <button class="xp-example" type="button" data-dialog="work-soft-damage" aria-label="See an example: Soft Damage, a group exhibition at AK Gallery">
             <span class="xp-example-cover"><img src="images/soft-damage-cover.jpg" alt="Soft Damage exhibition cover: the title in tall green letters above a crumpled pink petal" width="1130" height="1600" loading="lazy"></span>
-            <span class="xp-example-text"><strong>Soft Damage</strong>see an example &rarr;</span>
+            <span class="xp-example-text"><strong>Soft Damage</strong>See an example &rarr;</span>
           </button>
         </li>
 
@@ -1496,7 +1499,7 @@
           </div>
           <button class="xp-example" type="button" data-dialog="work-moc" aria-label="See an example: Ministry of Culture Incubators Project">
             <span class="xp-example-cover" style="--ratio:16 / 9"><img src="images/moc-cover.jpg" alt="Project report cover: a hand holding up a glass ring, beside the Ministry of Culture logo" width="1600" height="900" loading="lazy"></span>
-            <span class="xp-example-text"><strong>Ministry of Culture</strong>see an example &rarr;</span>
+            <span class="xp-example-text"><strong>Ministry of Culture</strong>See an example &rarr;</span>
           </button>
         </li>
 
@@ -1508,7 +1511,7 @@
           </div>
           <button class="xp-example" type="button" data-dialog="work-swimming" aria-label="See a photo: celebrating a championship win with the team">
             <span class="xp-example-cover" style="--ratio:3 / 4"><img src="images/swimming-team-win.jpg" alt="The team cheering and lifting a trophy together after a win, with family and friends celebrating around them" width="960" height="1280" loading="lazy"></span>
-            <span class="xp-example-text"><strong>Champions</strong>see the photo &rarr;</span>
+            <span class="xp-example-text"><strong>Champions</strong>See the photo &rarr;</span>
           </button>
         </li>
       </ol>
